@@ -1,0 +1,56 @@
+<main>
+  <div class="container">
+    <div class="card">
+      <header class="header">
+        <h1 class="title">
+          <span class="icon">📌</span>
+          My ToDo App
+        </h1>
+        <p class="subtitle">Stay organized. Stay productive.</p>
+      </header>
+
+      <div class="input-section">
+        <input
+          type="text"
+          (input)="filterList($event)"
+          class="task-input"
+          #ref
+          placeholder="Enter new task..."
+        />
+        <button class="add-btn" (click)="addTask(ref)">Add</button>
+      </div>
+
+      <p class="text-danger d-block">{{ errorMsg }}</p>
+
+      <div class="tasks-header mt-4">
+        <h2 class="tasks-title">Tasks</h2>
+        <div>
+          <select class="filter-select">
+            <option>All</option>
+            <option selected>Completed</option>
+            <option>Pending</option>
+            <option>On Hold</option>
+          </select>
+          <button (click)="delete(indexID)" class="btn btn-danger py-2 px-3 ms-2">
+            <i class="bi bi-trash"></i> Delete
+          </button>
+        </div>
+      </div>
+
+      <ul class="task-list">
+        @for (task of filtertaskList(); track task; let i = $index) {
+          <li class="task-item">
+            <div class="task-content">
+              <input type="checkbox" class="task-checkbox" (change)="toggleTask(i)" />
+              <label class="task-label">{{ task.taskname | titlecase }}</label>
+            </div>
+            <span class="badge badge-pending">{{ task.taskstatus | titlecase }}</span>
+          </li>
+        }
+        @if (filtertaskList().length === 0) {
+          <li class="no-tasks">No tasks found.</li>
+        }
+      </ul>
+    </div>
+  </div>
+</main>
